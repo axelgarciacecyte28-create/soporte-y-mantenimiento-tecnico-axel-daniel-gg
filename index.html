@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>soporte y mantenimiento tecnico axel daniel gg</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #00d4ff;
+            --accent-color: #ff5733;
+            --bg-dark: rgba(15, 15, 15, 0.9);
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background: linear-gradient(-45deg, #0f0f0f, #1a1a1a, #002b36, #0f0f0f);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 0;
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: white;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .contenedor {
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            background: var(--bg-dark);
+            padding: 40px 25px;
+            border-radius: 30px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+
+        /* Cambiador de Color */
+        .theme-switch {
+            background: var(--glass);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+        .theme-switch:hover {
+            background: white;
+            color: black;
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        /* Perfil */
+        .avatar-container { position: relative; display: inline-block; }
+        .avatar {
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        .status-dot {
+            height: 15px; width: 15px;
+            background-color: #25D366;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 15px; right: 10px;
+            border: 3px solid #0f0f0f;
+        }
+
+        h1 { margin: 15px 0 5px; font-size: 1.8rem; }
+        .tagline { color: var(--primary-color); font-weight: bold; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1.5px; transition: color 0.4s; }
+
+        /* Sección de Habilidades */
+        .skills-container {
+            display: flex; flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px; margin: 20px 0;
+        }
+        .skill-tag {
+            background: var(--glass);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Tarjetas de Servicios y Proyectos */
+        .seccion-titulo {
+            font-size: 0.9rem;
+            text-align: left;
+            margin: 25px 0 10px 5px;
+            opacity: 0.7;
+            border-bottom: 1px solid var(--glass);
+            letter-spacing: 1px;
+        }
+
+        .grid-servicios {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        .card i { color: var(--primary-color); font-size: 1.5rem; margin-bottom: 8px; transition: color 0.4s; }
+        .card:hover { 
+            background: var(--glass); 
+            transform: scale(1.05);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+        }
+
+        /* Enlaces */
+        .grupo-enlaces { display: flex; flex-direction: column; gap: 12px; }
+        .boton-enlace {
+            display: flex; align-items: center; justify-content: space-between;
+            background: var(--glass);
+            color: white; text-decoration: none;
+            padding: 16px 20px; border-radius: 15px;
+            font-weight: 500; transition: 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+        }
+        .boton-enlace:hover {
+            background: white; color: #111;
+            transform: translateX(5px);
+        }
+        
+        /* Efectos Neón Personalizados en Hover */
+        .instagram:hover { border-color: #E1306C; color: #E1306C; box-shadow: 0 0 15px rgba(225, 48, 108, 0.4); }
+        .spotify:hover { border-color: #1DB954; color: #1DB954; box-shadow: 0 0 15px rgba(29, 185, 84, 0.4); }
+        .youtube:hover { border-color: #FF0000; color: #FF0000; box-shadow: 0 0 15px rgba(255, 0, 0, 0.4); }
+        .whatsapp:hover { border-color: #25D366; color: #25D366; box-shadow: 0 0 15px rgba(37, 211, 102, 0.4); }
+        .correo-btn:hover { border-color: var(--primary-color); color: var(--primary-color); box-shadow: 0 0 15px var(--primary-color); }
+        .proyecto-btn:hover { border-color: #ff5733; color: #ff5733; box-shadow: 0 0 15px rgba(255, 87, 51, 0.4); }
+        .precios-btn:hover { border-color: #ffeb3b; color: #ffeb3b; box-shadow: 0 0 15px rgba(255, 235, 59, 0.4); }
+        .login-btn:hover { border-color: #00f5d4; color: #00f5d4; box-shadow: 0 0 15px rgba(0, 245, 212, 0.4); }
+
+        /* Estilos de las Páginas de Servicios e Info Internas */
+        .vista-servicio {
+            display: none;
+            text-align: left;
+            animation: fadeIn 0.5s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .vista-servicio h2 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .vista-servicio p {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        .lista-caracteristicas {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        .lista-caracteristicas li {
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .lista-caracteristicas i {
+            color: var(--primary-color);
+        }
+        .btn-regresar {
+            margin-top: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Estilos específicos para Formulario de Login */
+        .formulario-login {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .formulario-login label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: -5px;
+        }
+        .formulario-login input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: white;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .formulario-login input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+        }
+        .btn-submit {
+            background: var(--primary-color);
+            color: #111;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .btn-submit:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        /* Estilos de tabla o lista de Precios */
+        .tabla-precios {
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .precio-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 10px 0;
+        }
+        .precio-item:last-child { border-bottom: none; }
+        .precio-nombre { font-size: 0.9rem; font-weight: bold; }
+        .precio-costo { color: #ffeb3b; font-weight: bold; font-size: 0.95rem; }
+
+        footer { margin-top: 40px; font-size: 0.75rem; opacity: 0.5; text-align: center;}
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        
+        <!-- VISTA PRINCIPAL (PORTAFOLIO) -->
+        <div id="vista-principal">
+            <div class="theme-switch" onclick="cambiarColor()"><i class="fas fa-palette"></i> Cambiar Estilo</div>
+
+            <div class="avatar-container">
+                <img src="imagen/logoaxei.png
+                " alt="Axel Daniel" class="avatar" id="avatar">
+                <div class="status-dot"></div>
+            </div>
+            
+            <h1>@AxeldanielGG</h1>
+            <p class="tagline" id="tagline">Desarrollador Empresarial & Técnico</p>
+            
+            <p style="font-size: 0.85rem; margin: 15px 0; opacity: 0.8; line-height: 1.5;">
+                Estudiante de Bachillerato CECYTE 28. Especialista en soporte empresarial y soluciones tecnológicas.
+            </p>
+
+            <div class="skills-container">
+                <span class="skill-tag"><i class="fas fa-code"></i> HTML/CSS</span>
+                <span class="skill-tag"><i class="fas fa-tools"></i> Soporte Técnico</span>
+                <span class="skill-tag"><i class="fas fa-briefcase"></i> Gestión</span>
+                <span class="skill-tag"><i class="fas fa-database"></i> Bases de Datos</span>
+            </div>
+
+            <p class="seccion-titulo">MIS SERVICIOS</p>
+            <div class="grid-servicios">
+                <div class="card" onclick="mostrarServicio('web-business')">
+                    <i class="fas fa-laptop-code"></i>
+                    <div>Web Business</div>
+                </div>
+                <div class="card" onclick="mostrarServicio('soporte-it')">
+                    <i class="fas fa-headset"></i>
+                    <div>Soporte IT</div>
+                </div>
+            </div>
+
+            <p class="seccion-titulo">INFORMACIÓN Y ACCESO</p>
+            <div class="grupo-enlaces" style="margin-bottom: 25px;">
+                <div class="boton-enlace precios-btn" onclick="mostrarServicio('vista-precios')">
+                    <span><i class="fas fa-tags"></i> Lista de Precios</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="boton-enlace proyecto-btn" onclick="mostrarServicio('vista-soporte-ofrecido')">
+                    <span><i class="fas fa-screwdriver-wrench"></i> Cobertura de Soporte</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="boton-enlace login-btn" onclick="mostrarServicio('vista-login')">
+                    <span><i class="fas fa-user-shield"></i> Acceso Cliente (Login)</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+
+            <p class="seccion-titulo">PROYECTOS DESTACADOS</p>
+            <div class="grupo-enlaces" style="margin-bottom: 25px;">
+                <a href="https://github.com" target="_blank" class="boton-enlace proyecto-btn">
+                    <span><i class="fas fa-database"></i> Sistema de Gestión SQL (Escolar)</span>
+                    <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+
+            <p class="seccion-titulo">CONECTEMOS</p>
+            <div class="grupo-enlaces">
+                <a href="https://instagram.com" target="_blank" class="boton-enlace instagram">
+                    <span><i class="fab fa-instagram"></i> Instagram</span>
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+                
+                <a href="https://open.spotify.com" target="_blank" class="boton-enlace spotify">
+                    <span><i class="fab fa-spotify"></i> Playlist Favorita</span>
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+                
+                <a href="https://youtube.com" target="_blank" class="boton-enlace youtube">
+                    <span><i class="fab fa-youtube"></i> YouTube</span>
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+
+                <div class="boton-enlace correo-btn" onclick="copiarCorreo(this)">
+                    <span><i class="fas fa-envelope"></i> <span id="correo-texto">Copiar Correo Electrónico</span></span>
+                    <i class="fas fa-copy"></i>
+                </div>
+
+                <a href="https://wa.me/524471704494" target="_blank" class="boton-enlace whatsapp">
+                    <span><i class="fab fa-whatsapp"></i> WhatsApp Directo</span>
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- PÁGINA INTERNA: WEB BUSINESS -->
+        <div id="web-business" class="vista-servicio">
+            <h2><i class="fas fa-laptop-code"></i> Web Business</h2>
+            <p>Diseño y desarrollo de sitios web estratégicos para digitalizar negocios locales y emprendimientos, optimizando su visibilidad y rendimiento en línea.</p>
+            
+            <ul class="lista-caracteristicas">
+                <li><i class="fas fa-check-circle"></i> Páginas Web y Landing Pages Responsivas.</li>
+                <li><i class="fas fa-check-circle"></i> Arquitectura limpia en HTML5, CSS3 y JS.</li>
+                <li><i class="fas fa-check-circle"></i> Optimización de interfaces estructurales (UI).</li>
+                <li><i class="fas fa-check-circle"></i> Integración con bases de datos y SQL corporativo.</li>
+            </ul>
+
+            <a href="https://wa.me/524471704494?text=Hola%20Axel,%20me%20interesa%20tu%20servicio%20de%20Web%20Business" target="_blank" class="boton-enlace whatsapp" style="margin-bottom: 12px;">
+                <span><i class="fab fa-whatsapp"></i> Cotizar Proyecto</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+
+            <button class="boton-enlace btn-regresar" onclick="regresarAlMenu()">
+                <span><i class="fas fa-arrow-left"></i> Volver al Inicio</span>
+            </button>
+        </div>
+
+        <!-- PÁGINA INTERNA: SOPORTE IT -->
+        <div id="soporte-it" class="vista-servicio">
+            <h2><i class="fas fa-headset"></i> Soporte IT</h2>
+            <p>Soluciones técnicas integrales y mantenimiento crítico de sistemas para asegurar la continuidad operativa de tus equipos informáticos e infraestructura empresarial.</p>
+            
+            <ul class="lista-caracteristicas">
+                <li><i class="fas fa-check-circle"></i> Mantenimiento preventivo y correctivo de Hardware/Software.</li>
+                <li><i class="fas fa-check-circle"></i> Diagnóstico remoto y presencial técnico.</li>
+                <li><i class="fas fa-check-circle"></i> Configuración de redes locales y optimización de sistemas.</li>
+                <li><i class="fas fa-check-circle"></i> Gestión de la integridad y respaldos de bases de datos.</li>
+            </ul>
+
+            <a href="https://wa.me/524471704494?text=Hola%20Axel,%20necesito%20Soporte%20Técnico%20IT" target="_blank" class="boton-enlace whatsapp" style="margin-bottom: 12px;">
+                <span><i class="fab fa-whatsapp"></i> Solicitar Soporte</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+
+            <button class="boton-enlace btn-regresar" onclick="regresarAlMenu()">
+                <span><i class="fas fa-arrow-left"></i> Volver al Inicio</span>
+            </button>
+        </div>
+
+        <!-- NUEVA PÁGINA: PRECIOS -->
+        <div id="vista-precios" class="vista-servicio">
+            <h2><i class="fas fa-tags"></i> Esquemas de Precios</h2>
+            <p>Planes competitivos adaptados a las necesidades de tu negocio o proyecto empresarial. Transparencia y calidad técnica.</p>
+            
+            <div class="tabla-precios">
+                <div class="precio-item">
+                    <span class="precio-nombre">Landing Page Comercial</span>
+                    <span class="precio-costo">Cotización Base</span>
+                </div>
+                <div class="precio-item">
+                    <span class="precio-nombre">Sitio Web Multipágina Empresarial</span>
+                    <span class="precio-costo">Cotización Base</span>
+                </div>
+                <div class="precio-item">
+                    <span class="precio-nombre">Mantenimiento Correctivo (PC)</span>
+                    <span class="precio-costo">Por Equipo</span>
+                </div>
+                <div class="precio-item">
+                    <span class="precio-nombre">Optimización de Bases de Datos SQL</span>
+                    <span class="precio-costo">Por Proyecto</span>
+                </div>
+            </div>
+            
+            <p style="font-size: 0.8rem; opacity: 0.7; font-style: italic;">* Los precios pueden variar según la complejidad técnica y requerimientos del cliente.</p>
+
+            <button class="boton-enlace btn-regresar" onclick="regresarAlMenu()">
+                <span><i class="fas fa-arrow-left"></i> Volver al Inicio</span>
+            </button>
+        </div>
+
+        <!-- NUEVA PÁGINA: EL SOPORTE QUE OFRECEMOS -->
+        <div id="vista-soporte-ofrecido" class="vista-servicio">
+            <h2><i class="fas fa-screwdriver-wrench"></i> Soporte Ofrecido</h2>
+            <p>Servicios detallados de mantenimiento y administración de infraestructura tecnológica con altos estándares de seguridad:</p>
+            
+            <ul class="lista-caracteristicas">
+                <li><i class="fas fa-sliders"></i> <strong>Optimización de S.O:</strong> Limpieza de malware y mejora de rendimiento.</li>
+                <li><i class="fas fa-microchip"></i> <strong>Hardware Avanzado:</strong> Ensamblaje, actualización de componentes y limpieza física.</li>
+                <li><i class="fas fa-network-wired"></i> <strong>Redes & Conectividad:</strong> Configuración estructural de routers y redes domésticas/empresariales.</li>
+                <li><i class="fas fa-shield-halved"></i> <strong>Seguridad de Datos:</strong> Auditorías básicas de sistemas y respaldos eficientes.</li>
+            </ul>
+
+            <button class="boton-enlace btn-regresar" onclick="regresarAlMenu()">
+                <span><i class="fas fa-arrow-left"></i> Volver al Inicio</span>
+            </button>
+        </div>
+
+        <!-- NUEVA PÁGINA: LOGIN & ENVÍO DE DATOS -->
+        <div id="vista-login" class="vista-servicio">
+            <h2><i class="fas fa-user-shield"></i> Acceso a Clientes</h2>
+            <p>Ingresa tus credenciales asignadas para autorizar asistencia remota o consultar el estatus de tus bases de datos.</p>
+            
+            <form class="formulario-login" onsubmit="enviarLogin(event)">
+                <label for="username">Usuario / Cliente ID</label>
+                <input type="text" id="username" placeholder="Ej: EmpresaMaravatio2026" required>
+                
+                <label for="password">Contraseña de Acceso</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+                
+                <label for="metodo-contacto">Enviar reporte mediante:</label>
+                <select id="metodo-contacto" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 12px 15px; border-radius: 10px; color: white; font-size: 0.9rem;">
+                    <option value="whatsapp" style="background: #111;">WhatsApp Directo</option>
+                    <option value="email" style="background: #111;">Correo Electrónico</option>
+                </select>
+
+                <button type="submit" class="btn-submit">Validar y Enviar a Axel</button>
+            </form>
+
+            <button class="boton-enlace btn-regresar" onclick="regresarAlMenu()">
+                <span><i class="fas fa-arrow-left"></i> Volver al Inicio</span>
+            </button>
+        </div>
+
+        <footer>
+            © 2026 Axel Daniel | Maravatío, Michoacán<br>
+            Construido con <i class="fas fa-heart" style="color:red"></i> para el futuro
+        </footer>
+    </div>
+
+    <script>
+        // Función para cambiar dinámicamente el color principal
+        function cambiarColor() {
+            const colores = ['#00d4ff', '#00f5d4', '#9b5de5', '#ff5733', '#ffeb3b'];
+            const colorActual = document.documentElement.style.getPropertyValue('--primary-color').trim();
+            const coloresFiltrados = colores.filter(c => c !== colorActual);
+            const nuevoColor = coloresFiltrados[Math.floor(Math.random() * coloresFiltrados.length)];
+            
+            document.documentElement.style.setProperty('--primary-color', nuevoColor);
+            document.getElementById('avatar').style.borderColor = nuevoColor;
+            
+            // Actualiza también los iconos de las sub-páginas e inputs dinámicamente
+            const iconosServicios = document.querySelectorAll('.vista-servicio h2 i, .lista-caracteristicas i');
+            iconosServicios.forEach(i => i.style.color = nuevoColor);
+        }
+
+        // Función para copiar tu email automáticamente al portapapeles
+        function copiarCorreo(elemento) {
+            const correo = "axel.daniel.cecyte28@gmail.com"; 
+            
+            navigator.clipboard.writeText(correo).then(() => {
+                const textoOriginal = document.getElementById('correo-texto').innerText;
+                document.getElementById('correo-texto').innerText = "¡Copiado con éxito! 🎉";
+                elemento.style.pointerEvents = "none";
+                
+                setTimeout(() => {
+                    document.getElementById('correo-texto').innerText = textoOriginal;
+                    elemento.style.pointerEvents = "auto";
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+            });
+        }
+
+        // --- FUNCIONES DE NAVEGACIÓN ---
+        function mostrarServicio(idServicio) {
+            document.getElementById('vista-principal').style.display = 'none';
+            document.getElementById(idServicio).style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function regresarAlMenu() {
+            const servicios = document.querySelectorAll('.vista-servicio');
+            servicios.forEach(s => s.style.display = 'none');
+            document.getElementById('vista-principal').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // --- MANEJO DE ENVIÓ DE LOGIN A TU CONTACTO ---
+        function enviarLogin(event) {
+            event.preventDefault(); // Detiene la recarga de página
+            
+            const usuario = document.getElementById('username').value;
+            const contrasena = document.getElementById('password').value;
+            const metodo = document.getElementById('metodo-contacto').value;
+            
+            const mensajeEstructurado = `🚨 *Intento de Login de Cliente* 🚨\n\n• *Usuario:* ${usuario}\n• *Contraseña:* ${contrasena}\n• *Estado:* Pendiente de verificación técnica.`;
+            
+            if (metodo === 'whatsapp') {
+                // Redirige a tu WhatsApp con el mensaje encriptado en URL
+                const urlWhatsapp = `https://wa.me/524471704494?text=${encodeURIComponent(mensajeEstructurado)}`;
+                window.open(urlWhatsapp, '_blank');
+            } else {
+                // Abre cliente de correo predeterminado dirigido a ti
+                const tuCorreo = "axel.daniel.cecyte28@gmail.com";
+                const asunto = "Notificación de Login - Portafolio Axel";
+                const cuerpoEmail = `Intento de Login de Cliente:\n\nUsuario: ${usuario}\nContraseña: ${contrasena}`;
+                const urlEmail = `mailto:${tuCorreo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpoEmail)}`;
+                window.open(urlEmail, '_blank');
+            }
+        }
+    </script>
+</body>
+</html>
